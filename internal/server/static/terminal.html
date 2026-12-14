@@ -49,7 +49,10 @@
     requestAnimationFrame(() => {
       fitTerminal();
 
-      const ws = new WebSocket(`ws://${location.host}/ws/${host}?cols=${term.cols}&rows=${term.rows}`);
+
+      // Use wss:// when the page is served over HTTPS to avoid mixed-content blocking.
+      const wsProto = location.protocol === 'https:' ? 'wss:' : 'ws:';
+      const ws = new WebSocket(`${wsProto}//${location.host}/ws/${host}?cols=${term.cols}&rows=${term.rows}`);
       ws.binaryType = 'arraybuffer';
 
       function sendResize(cols, rows) {
